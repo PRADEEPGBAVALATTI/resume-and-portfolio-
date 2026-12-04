@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pradeep G Bavalatti | Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Pradeep G Bavalatti - Computer Science student and aspiring Full Stack Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+:root{
+  --navy:#0b1530;
+  --navy2:#12214a;
+  --blue:#4f8cff;
+  --blue-soft:#9ec0ff;
+  --gold:#d4a73a;
+  --green:#34c38f;
+  --text:#e6ecff;
+  --muted:#9aa8c9;
+  --glass:rgba(255,255,255,.05);
+  --border:rgba(255,255,255,.10);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,var(--navy) 0%,#0a1128 100%);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.7}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));z-index:200}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 6%;transition:.3s;
+}
+.nav.scrolled{background:rgba(11,21,48,.85);backdrop-filter:blur(14px);padding:10px 6%;border-bottom:1px solid var(--border)}
+.logo{font-size:1.7rem;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--muted);position:relative;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:not(.btn-mini)::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.btn-mini{border:1px solid var(--gold);color:var(--gold)!important;padding:6px 18px;border-radius:30px}
+.btn-mini:hover{background:var(--gold);color:var(--navy)!important}
+.burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px}
+.burger span{width:26px;height:2px;background:#fff;transition:.3s}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:space-between;
+  gap:40px;padding:110px 8% 60px;position:relative;
+}
+.hero-text{flex:1;max-width:620px}
+.hello{color:var(--gold);font-family:'Fira Code',monospace;font-size:1rem;margin-bottom:6px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-1px}
+.grad{background:linear-gradient(90deg,var(--blue),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:600;margin:14px 0;color:var(--blue-soft)}
+#typed{color:var(--gold)}
+.cursor{animation:blink 1s infinite;color:var(--gold)}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:520px}
+.cta{display:flex;gap:16px;margin:28px 0}
+.btn{padding:12px 28px;border-radius:40px;font-weight:600;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:.3s;font-family:inherit}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#2f5fd6);color:#fff;box-shadow:0 8px 25px rgba(79,140,255,.35)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(79,140,255,.5)}
+.btn.ghost{border-color:var(--gold);color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px)}
+.socials{display:flex;gap:14px}
+.socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--glass);transition:.3s;font-size:1rem}
+.socials a:hover{background:var(--gold);color:var(--navy);transform:translateY(-4px)}
+
+.hero-photo{position:relative;width:min(380px,80vw);aspect-ratio:1;flex-shrink:0}
+.photo-wrap{position:absolute;inset:18px;border-radius:50%;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 60px rgba(79,140,255,.4);background:var(--navy2)}
+.photo-wrap img{width:100%;height:100%;object-fit:cover}
+.initials{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:5rem;font-weight:800;color:var(--gold)}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--blue);animation:spin 25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;padding:8px 16px;border-radius:30px;background:rgba(18,33,74,.9);border:1px solid var(--border);font-size:.8rem;font-weight:600;backdrop-filter:blur(8px);animation:float 4s ease-in-out infinite}
+.c1{top:6%;left:-8%}
+.c2{top:50%;right:-12%;animation-delay:1s}
+.c3{bottom:4%;left:4%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+.scroll-down{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--muted);border-radius:20px}
+.scroll-down span{display:block;width:4px;height:8px;background:var(--gold);border-radius:4px;margin:6px auto;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(16px);opacity:0}}
+
+/* SECTIONS */
+.section{padding:100px 0;position:relative}
+.section.alt{background:rgba(255,255,255,.025)}
+.container{width:min(1100px,88%);margin:auto}
+.container.narrow{width:min(860px,88%)}
+.title{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:700;margin-bottom:46px;display:flex;align-items:center;gap:14px}
+.title span{color:var(--gold);font-family:'Fira Code',monospace;font-size:1.1rem}
+.title::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,var(--border),transparent);max-width:260px}
+.center{text-align:center;color:var(--muted);margin-bottom:34px}
+
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(12px);transition:.35s}
+.glass:hover{border-color:rgba(79,140,255,.5);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+.about-card{padding:32px;color:var(--muted)}
+.about-card p+p{margin-top:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{padding:22px;text-align:center}
+.stat h4{font-size:2.3rem;font-weight:800;color:var(--gold)}
+.stat h4::after{content:'+'}
+.stat span{color:var(--muted);font-size:.85rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.skill-card{padding:28px}
+.skill-card:hover{transform:translateY(-8px)}
+.skill-card .icon{font-size:2rem;margin-bottom:8px}
+.skill-card h4{margin-bottom:16px;font-size:1.15rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.78rem;font-weight:600;padding:5px 14px;border-radius:30px;transition:.3s}
+.tags span:hover{transform:scale(1.1)}
+.tags.blue span{background:rgba(79,140,255,.18);color:var(--blue-soft);border:1px solid rgba(79,140,255,.4)}
+.tags.green span{background:rgba(52,195,143,.15);color:#7ee8c0;border:1px solid rgba(52,195,143,.4)}
+.tags.gold span{background:rgba(212,167,58,.15);color:#f1d27c;border:1px solid rgba(212,167,58,.4)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.project{padding:30px;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.project::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--blue),var(--gold))}
+.p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.folder{font-size:2.2rem}
+.p-num{font-family:'Fira Code',monospace;font-size:2.4rem;font-weight:700;color:rgba(255,255,255,.07)}
+.project h4{font-size:1.2rem;margin-bottom:10px}
+.project p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.stack{display:flex;flex-wrap:wrap;gap:8px 14px}
+.stack li{font-family:'Fira Code',monospace;font-size:.76rem;color:var(--blue-soft)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:34px;max-width:800px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--blue),var(--gold))}
+.t-item{position:relative;margin-bottom:30px}
+.dot{position:absolute;left:-34px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid var(--navy);box-shadow:0 0 0 4px rgba(79,140,255,.3);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(79,140,255,0)}}
+.t-card{padding:26px}
+.t-card:hover{transform:translateX(8px)}
+.date{display:inline-block;font-family:'Fira Code',monospace;font-size:.78rem;color:var(--gold);margin-bottom:6px}
+.t-card h4{font-size:1.15rem}
+.t-card h5{font-size:.88rem;font-weight:500;color:var(--blue-soft);margin:2px 0 10px}
+.t-card p{color:var(--muted);font-size:.92rem}
+
+/* EDUCATION */
+.edu{display:flex;gap:24px;padding:32px;align-items:flex-start;border-left:4px solid var(--gold)}
+.edu-icon{font-size:2.8rem}
+.edu h4{font-size:1.25rem}
+.edu h5{font-size:1rem;font-weight:500;color:var(--text);margin:4px 0}
+.edu p{color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;margin-top:14px;padding:6px 18px;border-radius:30px;background:rgba(79,140,255,.18);color:var(--blue-soft);font-weight:600;font-size:.82rem}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:34px}
+.c-card{padding:24px;text-align:center}
+.c-card:hover{transform:translateY(-6px)}
+.c-card span{font-size:1.8rem;color:var(--gold)}
+.c-card h5{font-size:1rem;margin:4px 0}
+.c-card p{color:var(--muted);font-size:.82rem;word-break:break-all}
+.form{padding:30px;display:grid;gap:16px}
+.form input,.form textarea{width:100%;padding:14px 18px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font:inherit;outline:none;transition:.3s;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.2)}
+.form .btn{justify-self:start}
+.note{color:var(--green);font-size:.9rem;min-height:1.2em}
+
+.footer{text-align:center;padding:28px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
+.footer b{color:var(--gold)}
+.to-top{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);font-size:1.3rem;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-4px)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{flex-direction:column-reverse;text-align:center;padding-top:120px}
+  .lead{margin:auto}
+  .cta,.socials{justify-content:center}
+  .about-grid{grid-template-columns:1fr}
+  .c1{left:0}.c2{right:0}
+}
+@media(max-width:760px){
+  .burger{display:flex;z-index:120}
+  .nav-links{
+    position:fixed;top:0;right:-100%;height:100vh;width:70%;
+    flex-direction:column;justify-content:center;background:var(--navy2);
+    transition:.4s;box-shadow:-10px 0 40px rgba(0,0,0,.5);
+  }
+  .nav-links.open{right:0}
+  .edu{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="scroll-progress" id="progress"></div>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">PB<span>.</span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Hackathons</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="btn-mini">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hello">Hi, I'm</p>
+      <h1>Pradeep G <span class="grad">Bavalatti</span></h1>
+      <h2 class="typing">I am a <span id="typed"></span><span class="cursor">|</span></h2>
+      <p class="lead">4th Semester CS student building practical, user-friendly web applications, from React frontends to Python/Flask backends.</p>
+      <div class="cta">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn ghost">Get In Touch</a>
+      </div>
+      <div class="socials">
+        <a href="mailto:pradeepmaht20@gmail.com" title="Email" aria-label="Email">✉</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><b>in</b></a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="ring"></div>
+      <div class="photo-wrap">
+        <!-- Put your photo in the same folder as "photo.jpg". If missing, initials show. -->
+        <img src="photo.jpg" alt="Pradeep G Bavalatti" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="initials">PB</div>
+      </div>
+      <div class="chip c1">⚛ React</div>
+      <div class="chip c2">🐍 Python</div>
+      <div class="chip c3">🐘 PostgreSQL</div>
+    </div>
+
+    <a href="#about" class="scroll-down" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h3 class="title reveal"><span>01.</span> Career Objective</h3>
+      <div class="about-grid">
+        <div class="about-card glass reveal">
+          <p>A motivated Computer Science engineering student and aspiring Full Stack Developer with an interest in building practical, user-friendly web applications.</p>
+          <p>I am eager to apply my frontend and backend development skills, strengthen my problem-solving abilities, and contribute to real-world software solutions.</p>
+        </div>
+        <div class="stats">
+          <div class="stat glass reveal"><h4 data-count="1">0</h4><span>Project</span></div>
+          <div class="stat glass reveal"><h4 data-count="1">0</h4><span>Hackathon</span></div>
+          <div class="stat glass reveal"><h4 data-count="12">0</h4><span>Technologies</span></div>
+          <div class="stat glass reveal"><h4 data-count="4">0</h4><span>Semesters</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section alt" id="skills">
+    <div class="container">
+      <h3 class="title reveal"><span>02.</span> Technical Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-card glass reveal">
+          <div class="icon">🎨</div>
+          <h4>Frontend</h4>
+          <div class="tags blue">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span>
+          </div>
+        </div>
+        <div class="skill-card glass reveal">
+          <div class="icon">⚙️</div>
+          <h4>Backend</h4>
+          <div class="tags blue">
+            <span>Python</span><span>Flask</span><span>REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card glass reveal">
+          <div class="icon">🗄️</div>
+          <h4>Database</h4>
+          <div class="tags green">
+            <span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-card glass reveal">
+          <div class="icon">🛠️</div>
+          <h4>Tools &amp; Libraries</h4>
+          <div class="tags gold">
+            <span>Git</span><span>GitHub</span><span>VS Code</span><span>Recharts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h3 class="title reveal"><span>03.</span> Project</h3>
+      <div class="projects-grid">
+        <article class="project glass tilt reveal">
+          <div class="p-top"><span class="folder">💧</span><span class="p-num">01</span></div>
+          <h4>Local Water Problem Solver</h4>
+          <p>Full stack web application to manage water shortages by recording area-wise water demand, population, priority, and urgency. Supports priority-based allocation of limited water, recalculation when available supply changes, and an allocation history for transparency and fairness.</p>
+          <ul class="stack"><li>React.js</li><li>Python/Flask</li><li>PostgreSQL</li><li>Recharts</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section alt" id="experience">
+    <div class="container">
+      <h3 class="title reveal"><span>04.</span> Experience / Competitions</h3>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="dot"></div>
+          <div class="t-card glass">
+            <span class="date">National Level</span>
+            <h4>National-Level Hackathon</h4>
+            <h5>AGMR College of Engineering &amp; Technology, Hubli</h5>
+            <p>Participated in a national-level hackathon, collaborating with a team to develop a technology-based solution. Gained experience in idea development, problem-solving, teamwork, and working under time constraints.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <h3 class="title reveal"><span>05.</span> Education</h3>
+      <div class="edu glass reveal">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <h4>Bachelor of Engineering in Computer Science</h4>
+          <h5>Smt. Kamala and Sri Venkkappa M. Agadi College of Engineering &amp; Technology</h5>
+          <p>Affiliated to VTU (Visvesvaraya Technological University), Belagavi</p>
+          <span class="badge">4th Semester • Currently Pursuing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section alt" id="contact">
+    <div class="container narrow">
+      <h3 class="title reveal"><span>06.</span> Get In Touch</h3>
+      <p class="center reveal">I'm open to internships, collaborations and new opportunities. Say hello!</p>
+      <div class="contact-grid">
+        <a class="c-card glass reveal" href="mailto:pradeepmaht20@gmail.com"><span>✉</span><h5>Email</h5><p>pradeepmaht20@gmail.com</p></a>
+        <a class="c-card glass reveal" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>⌘</span><h5>LinkedIn</h5><p>Pradeep G Bavalatti</p></a>
+        <div class="c-card glass reveal"><span>⌂</span><h5>Location</h5><p>Karnataka, India</p></div>
+      </div>
+
+      <form class="form glass reveal" id="form">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="msg" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn primary">Send Message</button>
+        <p class="note" id="note"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <b>Pradeep G Bavalatti</b> · © <span id="year"></span></p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <script>
+// ---------- Typing effect ----------
+const roles = ['Full Stack Developer', 'React Developer', 'Python & Flask Developer', 'Problem Solver'];
+const typed = document.getElementById('typed');
+let r = 0, c = 0, deleting = false;
+function type() {
+  const word = roles[r];
+  typed.textContent = deleting ? word.slice(0, --c) : word.slice(0, ++c);
+  let delay = deleting ? 45 : 90;
+  if (!deleting && c === word.length) { delay = 1500; deleting = true; }
+  else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 400; }
+  setTimeout(type, delay);
+}
+type();
+
+// ---------- Navbar, progress, back-to-top ----------
+const nav = document.getElementById('nav');
+const progress = document.getElementById('progress');
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (y / h) * 100 + '%';
+  nav.classList.toggle('scrolled', y > 40);
+  toTop.classList.toggle('show', y > 500);
+});
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ---------- Mobile menu ----------
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// ---------- Active link on scroll ----------
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => spy.observe(s));
+
+// ---------- Reveal on scroll ----------
+const io = new IntersectionObserver((entries, obs) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), (i % 4) * 90);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- Counters ----------
+const counters = document.querySelectorAll('[data-count]');
+const co = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.count;
+    let n = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const t = setInterval(() => {
+      n = Math.min(target, n + step);
+      el.textContent = n;
+      if (n === target) clearInterval(t);
+    }, 40);
+    obs.unobserve(el);
+  });
+}, { threshold: 0.6 });
+counters.forEach(el => co.observe(el));
+
+// ---------- 3D tilt on project cards ----------
+document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const b = card.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width - 0.5;
+    const y = (e.clientY - b.top) / b.height - 0.5;
+    card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => (card.style.transform = ''));
+});
+
+// ---------- Particle network background ----------
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+const mouse = { x: null, y: null };
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+  const count = Math.min(90, Math.floor((W * H) / 18000));
+  pts = Array.from({ length: count }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5
+  }));
+}
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach((p, i) => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(158,192,255,.7)';
+    ctx.fill();
+    for (let j = i + 1; j < pts.length; j++) {
+      const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < 130) {
+        ctx.strokeStyle = `rgba(79,140,255,${0.18 * (1 - d / 130)})`;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+      }
+    }
+    if (mouse.x !== null) {
+      const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (d < 160) {
+        ctx.strokeStyle = `rgba(212,167,58,${0.35 * (1 - d / 160)})`;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(draw);
+}
+resize();
+draw();
+
+// ---------- Contact form (opens email app) ----------
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('msg').value.trim();
+  const subject = encodeURIComponent('Portfolio message from ' + name);
+  const body = encodeURIComponent(msg + '\n\nFrom: ' + name + ' (' + email + ')');
+  location.href = `mailto:pradeepmaht20@gmail.com?subject=${subject}&body=${body}`;
+  document.getElementById('note').textContent = 'Opening your email app...';
+});
+
+// ---------- Footer year ----------
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>

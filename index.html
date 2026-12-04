@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pradeep G Bavalatti | Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Pradeep G Bavalatti - Computer Science student and aspiring Full Stack Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="scroll-progress" id="progress"></div>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">PB<span>.</span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Hackathons</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="btn-mini">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hello">Hi, I'm</p>
+      <h1>Pradeep G <span class="grad">Bavalatti</span></h1>
+      <h2 class="typing">I am a <span id="typed"></span><span class="cursor">|</span></h2>
+      <p class="lead">4th Semester CS student building practical, user-friendly web applications, from React frontends to Python/Flask backends.</p>
+      <div class="cta">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#contact" class="btn ghost">Get In Touch</a>
+      </div>
+      <div class="socials">
+        <a href="mailto:pradeepmaht20@gmail.com" title="Email" aria-label="Email">✉</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><b>in</b></a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="ring"></div>
+      <div class="photo-wrap">
+        <!-- Put your photo in the same folder as "photo.jpg". If missing, initials show. -->
+        <img src="photo.jpg" alt="Pradeep G Bavalatti" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="initials">PB</div>
+      </div>
+      <div class="chip c1">⚛ React</div>
+      <div class="chip c2">🐍 Python</div>
+      <div class="chip c3">🐘 PostgreSQL</div>
+    </div>
+
+    <a href="#about" class="scroll-down" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <h3 class="title reveal"><span>01.</span> Career Objective</h3>
+      <div class="about-grid">
+        <div class="about-card glass reveal">
+          <p>A motivated Computer Science engineering student and aspiring Full Stack Developer with an interest in building practical, user-friendly web applications.</p>
+          <p>I am eager to apply my frontend and backend development skills, strengthen my problem-solving abilities, and contribute to real-world software solutions.</p>
+        </div>
+        <div class="stats">
+          <div class="stat glass reveal"><h4 data-count="1">0</h4><span>Project</span></div>
+          <div class="stat glass reveal"><h4 data-count="1">0</h4><span>Hackathon</span></div>
+          <div class="stat glass reveal"><h4 data-count="12">0</h4><span>Technologies</span></div>
+          <div class="stat glass reveal"><h4 data-count="4">0</h4><span>Semesters</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section alt" id="skills">
+    <div class="container">
+      <h3 class="title reveal"><span>02.</span> Technical Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-card glass reveal">
+          <div class="icon">🎨</div>
+          <h4>Frontend</h4>
+          <div class="tags blue">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span>
+          </div>
+        </div>
+        <div class="skill-card glass reveal">
+          <div class="icon">⚙️</div>
+          <h4>Backend</h4>
+          <div class="tags blue">
+            <span>Python</span><span>Flask</span><span>REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card glass reveal">
+          <div class="icon">🗄️</div>
+          <h4>Database</h4>
+          <div class="tags green">
+            <span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-card glass reveal">
+          <div class="icon">🛠️</div>
+          <h4>Tools &amp; Libraries</h4>
+          <div class="tags gold">
+            <span>Git</span><span>GitHub</span><span>VS Code</span><span>Recharts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h3 class="title reveal"><span>03.</span> Project</h3>
+      <div class="projects-grid">
+        <article class="project glass tilt reveal">
+          <div class="p-top"><span class="folder">💧</span><span class="p-num">01</span></div>
+          <h4>Local Water Problem Solver</h4>
+          <p>Full stack web application to manage water shortages by recording area-wise water demand, population, priority, and urgency. Supports priority-based allocation of limited water, recalculation when available supply changes, and an allocation history for transparency and fairness.</p>
+          <ul class="stack"><li>React.js</li><li>Python/Flask</li><li>PostgreSQL</li><li>Recharts</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section alt" id="experience">
+    <div class="container">
+      <h3 class="title reveal"><span>04.</span> Experience / Competitions</h3>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="dot"></div>
+          <div class="t-card glass">
+            <span class="date">National Level</span>
+            <h4>National-Level Hackathon</h4>
+            <h5>AGMR College of Engineering &amp; Technology, Hubli</h5>
+            <p>Participated in a national-level hackathon, collaborating with a team to develop a technology-based solution. Gained experience in idea development, problem-solving, teamwork, and working under time constraints.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <h3 class="title reveal"><span>05.</span> Education</h3>
+      <div class="edu glass reveal">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <h4>Bachelor of Engineering in Computer Science</h4>
+          <h5>Smt. Kamala and Sri Venkkappa M. Agadi College of Engineering &amp; Technology</h5>
+          <p>Affiliated to VTU (Visvesvaraya Technological University), Belagavi</p>
+          <span class="badge">4th Semester • Currently Pursuing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section alt" id="contact">
+    <div class="container narrow">
+      <h3 class="title reveal"><span>06.</span> Get In Touch</h3>
+      <p class="center reveal">I'm open to internships, collaborations and new opportunities. Say hello!</p>
+      <div class="contact-grid">
+        <a class="c-card glass reveal" href="mailto:pradeepmaht20@gmail.com"><span>✉</span><h5>Email</h5><p>pradeepmaht20@gmail.com</p></a>
+        <a class="c-card glass reveal" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>⌘</span><h5>LinkedIn</h5><p>Pradeep G Bavalatti</p></a>
+        <div class="c-card glass reveal"><span>⌂</span><h5>Location</h5><p>Karnataka, India</p></div>
+      </div>
+
+      <form class="form glass reveal" id="form">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="msg" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn primary">Send Message</button>
+        <p class="note" id="note"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <b>Pradeep G Bavalatti</b> · © <span id="year"></span></p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
